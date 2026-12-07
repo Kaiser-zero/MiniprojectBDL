@@ -594,7 +594,7 @@
                 <div class="stat-top">
                     <div class="stat-icon green">♙</div>
                 </div>
-                <div class="stat-label">Total Peserta KRS</div>
+                <div class="stat-label">Total Pengambilan Mata Kuliah</div>
                 <div class="stat-value">{{ number_format($totalPeserta) }}</div>
                 <div class="stat-description">Total pengambilan mata kuliah sesuai filter</div>
             </div>
