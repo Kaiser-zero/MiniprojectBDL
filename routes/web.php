@@ -1,14 +1,23 @@
+
 <?php
+
+use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\DosenController;
 use App\Http\Controllers\MatakuliahController;
 use App\Http\Controllers\DashboardController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\KrsController;
+use App\Http\Controllers\StatistikController;
 
+// Halaman utama
 Route::get('/', function () {
     return view('welcome');
 });
+
+// ==========================================
+// CRUD MAHASISWA
+// ==========================================
 
 // Menampilkan data mahasiswa
 Route::get('/mahasiswa', [MahasiswaController::class, 'index'])
@@ -33,6 +42,11 @@ Route::put('/mahasiswa/{nim}', [MahasiswaController::class, 'update'])
 // Menghapus data mahasiswa
 Route::delete('/mahasiswa/{nim}', [MahasiswaController::class, 'destroy'])
     ->name('mahasiswa.destroy');
+
+
+// ==========================================
+// CRUD DOSEN
+// ==========================================
 
 // Menampilkan data dosen
 Route::get('/dosen', [DosenController::class, 'index'])
@@ -59,6 +73,10 @@ Route::delete('/dosen/{nidn}', [DosenController::class, 'destroy'])
     ->name('dosen.destroy');
 
 
+// ==========================================
+// CRUD MATA KULIAH
+// ==========================================
+
 // Menampilkan data mata kuliah
 Route::get('/matakuliah', [MatakuliahController::class, 'index'])
     ->name('matakuliah.index');
@@ -83,6 +101,31 @@ Route::put('/matakuliah/{kode_mk}', [MatakuliahController::class, 'update'])
 Route::delete('/matakuliah/{kode_mk}', [MatakuliahController::class, 'destroy'])
     ->name('matakuliah.destroy');
 
+
+// ==========================================
+// DASHBOARD
+// ==========================================
+
 // Dashboard utama
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->name('dashboard');
+
+
+// ==========================================
+// KRS DAN NILAI
+// ==========================================
+
+Route::prefix('krs')->name('krs.')->group(function () {
+    Route::get('/', [KrsController::class, 'index'])->name('index');
+    Route::post('/', [KrsController::class, 'store'])->name('store');
+    Route::patch('/nilai', [KrsController::class, 'updateNilai'])->name('nilai');
+    Route::delete('/', [KrsController::class, 'destroy'])->name('destroy');
+});
+
+
+// ==========================================
+// STATISTIK
+// ==========================================
+
+Route::get('/statistik', [StatistikController::class, 'index'])
+    ->name('statistik.index');
