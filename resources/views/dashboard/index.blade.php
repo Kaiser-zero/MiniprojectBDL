@@ -1,143 +1,163 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - SiAkad</title>
+{{-- Menggunakan layout utama SiAkad --}}
+@extends('layout.app')
 
+{{-- Mengatur judul halaman --}}
+@section('title', 'Dashboard')
+
+{{-- Memasukkan Chart.js dan CSS khusus Dashboard --}}
+@push('head')
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 30px;
+        /* Membatasi CSS agar hanya memengaruhi Dashboard */
+        .dashboard-page {
             color: #26364a;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: auto;
+        /* Judul dan deskripsi halaman */
+        .dashboard-page .page-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 5px;
         }
 
-        h1 {
-            margin-bottom: 8px;
-        }
-
-        .subtitle {
+        .dashboard-page .subtitle {
             color: #64748b;
             margin-bottom: 25px;
         }
 
-        .cards {
+        /* Mengatur tiga kartu ringkasan */
+        .dashboard-page .cards {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
             margin-bottom: 25px;
         }
 
-        .card {
+        .dashboard-page .card {
             background: white;
             padding: 22px;
-            border-radius: 10px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 2px 5px rgba(0,0,0,.04);
         }
 
-        .card h3 {
+        .dashboard-page .card h3 {
             margin: 0 0 12px;
             color: #64748b;
-            font-size: 15px;
+            font-size: 14px;
+            font-weight: 600;
         }
 
-        .number {
+        .dashboard-page .number {
             font-size: 30px;
-            font-weight: bold;
+            font-weight: 700;
             color: #26364a;
         }
 
-        .section {
+        /* Tampilan setiap bagian Dashboard */
+        .dashboard-page .section {
             background: white;
-            padding: 25px;
-            border-radius: 10px;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
             margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,.04);
         }
 
-        .section h2 {
+        .dashboard-page .section h2 {
             color: #26364a;
-            font-size: 20px;
-            margin-top: 0;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 18px;
         }
 
-        .chart-container {
+        /* Mengatur ukuran area grafik */
+        .dashboard-page .chart-container {
+            position: relative;
             max-width: 650px;
             height: 320px;
             margin: auto;
         }
 
-        table {
+        /* Membuat tabel bisa digeser pada layar kecil */
+        .dashboard-page .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .dashboard-page table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
+            margin-top: 10px;
+            min-width: 600px;
         }
 
-        th, td {
+        .dashboard-page th,
+        .dashboard-page td {
             padding: 12px;
-            border: 1px solid #ddd;
+            border-bottom: 1px solid #e5e7eb;
             text-align: left;
+            font-size: 13px;
         }
 
-        th {
-            background: #26364a;
-            color: white;
+        .dashboard-page th {
+            background: #f3f0ff;
+            color: #5b21b6;
+            font-weight: 700;
         }
 
-        tr:nth-child(even) {
-            background: #f4f6f9;
+        .dashboard-page tr:hover {
+            background: #faf9ff;
         }
 
-        .empty {
+        /* Pesan ketika data belum tersedia */
+        .dashboard-page .empty {
             text-align: center;
             color: #64748b;
+            padding: 25px;
         }
 
-        .badge {
+        /* Label jumlah mata kuliah */
+        .dashboard-page .badge {
             display: inline-block;
-            padding: 5px 9px;
-            border-radius: 5px;
-            background: #dbeafe;
-            color: #1e40af;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #ede9fe;
+            color: #6d28d9;
             font-size: 12px;
+            font-weight: 600;
         }
 
-        @media (max-width: 700px) {
-            body {
-                padding: 15px;
-            }
-
-            .cards {
+        /* Penyesuaian tampilan untuk perangkat mobile */
+        @media (max-width: 768px) {
+            .dashboard-page .cards {
                 grid-template-columns: 1fr;
             }
 
-            .section {
-                overflow-x: auto;
+            .dashboard-page .section {
+                padding: 16px;
             }
 
-            table {
-                min-width: 650px;
+            .dashboard-page .chart-container {
+                height: 260px;
             }
         }
     </style>
-</head>
-<body>
+@endpush
 
-<div class="container">
+{{-- Awal konten Dashboard --}}
+@section('content')
 
-    <h1>Dashboard SiAkad</h1>
+<div class="dashboard-page">
+
+    {{-- Judul halaman --}}
+    <h1 class="page-title">Dashboard SiAkad</h1>
+
     <p class="subtitle">
         Sistem Informasi Akademik - Ringkasan data akademik
     </p>
 
-    <!-- Ringkasan Data -->
+    {{-- Kartu ringkasan jumlah data --}}
     <div class="cards">
 
         <div class="card">
@@ -157,7 +177,7 @@
 
     </div>
 
-    <!-- Grafik Mahasiswa per Prodi -->
+    {{-- Grafik jumlah mahasiswa berdasarkan program studi --}}
     <div class="section">
         <h2>Jumlah Mahasiswa per Program Studi</h2>
 
@@ -166,117 +186,137 @@
         </div>
     </div>
 
-    <!-- Daftar Mata Kuliah -->
+    {{-- Tabel mata kuliah beserta dosen pengampu --}}
     <div class="section">
         <h2>Daftar Mata Kuliah dan Dosen Pengampu</h2>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Kode MK</th>
-                    <th>Nama Mata Kuliah</th>
-                    <th>SKS</th>
-                    <th>Dosen Pengampu</th>
-                </tr>
-            </thead>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Kode MK</th>
+                        <th>Nama Mata Kuliah</th>
+                        <th>SKS</th>
+                        <th>Dosen Pengampu</th>
+                    </tr>
+                </thead>
 
-            <tbody>
-                @forelse ($matakuliah as $item)
-                    <tr>
-                        <td>{{ $loop->iteration }}</td>
-                        <td>{{ $item->kode_mk }}</td>
-                        <td>{{ $item->nama_mk }}</td>
-                        <td>{{ $item->sks }}</td>
-                        <td>{{ $item->dosen?->nama_dosen ?? '-' }}</td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="5" class="empty">
-                            Belum ada data mata kuliah.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+                <tbody>
+                    {{-- Menampilkan seluruh mata kuliah dari controller --}}
+                    @forelse ($matakuliah as $item)
+                        <tr>
+                            <td>{{ $loop->iteration }}</td>
+                            <td>{{ $item->kode_mk }}</td>
+                            <td>{{ $item->nama_mk }}</td>
+                            <td>{{ $item->sks }}</td>
+                            <td>{{ $item->dosen?->nama_dosen ?? '-' }}</td>
+                        </tr>
+                    @empty
+                        {{-- Ditampilkan jika belum ada mata kuliah --}}
+                        <tr>
+                            <td colspan="5" class="empty">
+                                Belum ada data mata kuliah.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 
-    <!-- Beban Mengajar Dosen -->
+    {{-- Tabel dosen dengan minimal dua mata kuliah --}}
     <div class="section">
         <h2>Dosen dengan Beban Mengajar Minimal 2 Mata Kuliah</h2>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>NIDN</th>
-                    <th>Nama Dosen</th>
-                    <th>Jumlah Mata Kuliah</th>
-                    <th>Daftar Mata Kuliah</th>
-                </tr>
-            </thead>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>NIDN</th>
+                        <th>Nama Dosen</th>
+                        <th>Jumlah Mata Kuliah</th>
+                        <th>Daftar Mata Kuliah</th>
+                    </tr>
+                </thead>
 
-            <tbody>
-                @forelse ($bebanMengajar as $item)
-                    <tr>
-                        <td>{{ $loop->iteration }}</td>
-                        <td>{{ $item->nidn }}</td>
-                        <td>{{ $item->nama_dosen }}</td>
-                        <td>
-                            <span class="badge">
-                                {{ $item->matakuliah_count }} Mata Kuliah
-                            </span>
-                        </td>
-                        <td>
-                            @foreach ($item->matakuliah as $mk)
-                                {{ $mk->nama_mk }}@if (!$loop->last), @endif
-                            @endforeach
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="5" class="empty">
-                            Belum ada dosen yang mengampu minimal 2 mata kuliah.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+                <tbody>
+                    {{-- Mengambil data beban mengajar dari controller --}}
+                    @forelse ($bebanMengajar as $item)
+                        <tr>
+                            <td>{{ $loop->iteration }}</td>
+                            <td>{{ $item->nidn }}</td>
+                            <td>{{ $item->nama_dosen }}</td>
+                            <td>
+                                <span class="badge">
+                                    {{ $item->matakuliah_count }} Mata Kuliah
+                                </span>
+                            </td>
+                            <td>
+                                {{-- Menampilkan nama mata kuliah yang diampu --}}
+                                @foreach ($item->matakuliah as $mk)
+                                    {{ $mk->nama_mk }}@if (!$loop->last), @endif
+                                @endforeach
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="empty">
+                                Belum ada dosen yang mengampu minimal 2 mata kuliah.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 
 </div>
 
+@endsection
+
+{{-- JavaScript untuk membuat grafik --}}
+@push('scripts')
 <script>
+    // Mengambil label program studi dan jumlah mahasiswanya
     const labels = @json($mahasiswaPerProdi->pluck('prodi'));
     const values = @json($mahasiswaPerProdi->pluck('total'));
 
-    const ctx = document.getElementById('mahasiswaChart');
+    const chartElement = document.getElementById('mahasiswaChart');
 
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: labels,
-            datasets: [{
-                label: 'Jumlah Mahasiswa',
-                data: values,
-                backgroundColor: '#26364a',
-                borderRadius: 5
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        precision: 0
+    // Membuat grafik jika elemen canvas tersedia
+    if (chartElement) {
+        new Chart(chartElement, {
+            type: 'bar',
+
+            data: {
+                labels: labels,
+
+                datasets: [{
+                    label: 'Jumlah Mahasiswa',
+                    data: values,
+                    backgroundColor: '#7c3aed',
+                    borderRadius: 6
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                // Mengatur sumbu vertikal agar dimulai dari nol
+                scales: {
+                    y: {
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        }
                     }
                 }
             }
-        }
-    });
+        });
+    }
 </script>
-
-</body>
-</html>
+@endpush

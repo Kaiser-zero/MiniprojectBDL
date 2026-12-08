@@ -69,38 +69,29 @@ class StatistikController extends Controller
 
 
         // ==========================================
-        // 3. JUMLAH PESERTA BERDASARKAN ANGKATAN
-        // Menggunakan JOIN dan COUNT()
+        // 3. Mengambil daftar mahasiswa yang mengikuti
+        // mata kuliah dengan filter angkatan
         // ==========================================
 
         $peserta = DB::select("
             SELECT
+                k.nim,
+                m.nama,
+                m.angkatan,
                 mk.kode_mk,
                 mk.nama_mk,
-                m.angkatan,
-                COUNT(DISTINCT k.nim) AS jumlah_peserta
+                k.semester
             FROM krs k
-            JOIN mahasiswa m
-                ON k.nim = m.nim
-            JOIN matakuliah mk
-                ON k.kode_mk = mk.kode_mk
+            JOIN mahasiswa m ON k.nim = m.nim
+            JOIN matakuliah mk ON k.kode_mk = mk.kode_mk
             WHERE k.semester = ?
                 AND (? IS NULL OR k.kode_mk = ?)
                 AND (? IS NULL OR m.angkatan = ?)
-            GROUP BY
-                mk.kode_mk,
-                mk.nama_mk,
-                m.angkatan
             ORDER BY
                 mk.nama_mk ASC,
-                m.angkatan ASC
-        ", [
-            $semester,
-            $kodeMk,
-            $kodeMk,
-            $angkatan,
-            $angkatan
-        ]);
+                m.angkatan ASC,
+                m.nama ASC
+        ", [$semester, $kodeMk, $kodeMk, $angkatan, $angkatan]);
 
 
         // ==========================================
