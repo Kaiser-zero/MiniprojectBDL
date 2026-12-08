@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -122,10 +121,15 @@ Route::prefix('krs')->name('krs.')->group(function () {
     Route::delete('/', [KrsController::class, 'destroy'])->name('destroy');
 });
 
-
 // ==========================================
 // STATISTIK
 // ==========================================
 
 Route::get('/statistik', [StatistikController::class, 'index'])
     ->name('statistik.index');
+
+// ==========================================
+// PROFIL AKADEMIK DAN TRANSKRIP
+// ==========================================
+
+require __DIR__ . '/akademik.php';
