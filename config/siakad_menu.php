@@ -22,8 +22,24 @@ return [
     ],
     [
         'label' => 'Master Data',
-        'route' => 'master.index',
-        'active' => ['master.*'],
+        'active' => ['mahasiswa.*', 'dosen.*', 'matakuliah.*'],
+        'children' => [
+            [
+                'label' => 'Data Mahasiswa',
+                'route' => 'mahasiswa.index',
+                'active' => ['mahasiswa.*'],
+            ],
+            [
+                'label' => 'Data Dosen',
+                'route' => 'dosen.index',
+                'active' => ['dosen.*'],
+            ],
+            [
+                'label' => 'Data Mata Kuliah',
+                'route' => 'matakuliah.index',
+                'active' => ['matakuliah.*'],
+            ],
+        ],
     ],
     [
         'label' => 'KRS & Nilai',
