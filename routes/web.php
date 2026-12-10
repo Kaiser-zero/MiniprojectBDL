@@ -9,10 +9,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KrsController;
 use App\Http\Controllers\StatistikController;
 
-// Halaman utama
-Route::get('/', function () {
-    return view('welcome');
-});
+// Halaman utama langsung diarahkan ke Dashboard
+Route::redirect('/', '/dashboard');
 
 // ==========================================
 // CRUD MAHASISWA

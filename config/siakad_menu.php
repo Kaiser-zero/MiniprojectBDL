@@ -4,22 +4,20 @@
 |--------------------------------------------------------------------------
 | Menu Sidebar SiAkad
 |--------------------------------------------------------------------------
-| Dipakai oleh resources/views/partials/sidebar.blade.php.
-|
-| - 'route'  : NAMA route. Jika route belum terdaftar, menu tampil dengan
-|              tautan '#' sehingga tidak menyebabkan error.
-| - 'active' : pola nama route (mendukung wildcard) untuk menandai menu aktif.
-|
-| Anggota lain cukup mendaftarkan route dengan nama di bawah ini
-| (atau mengubah nama route di file ini) agar menu langsung aktif.
+| Konfigurasi navigasi utama aplikasi SiAkad.
+| Nama route disesuaikan dengan routes/web.php dan routes/akademik.php.
 */
 
 return [
+
+    // Dashboard
     [
         'label' => 'Dashboard',
         'route' => 'dashboard',
         'active' => ['dashboard'],
     ],
+
+    // Master Data
     [
         'label' => 'Master Data',
         'active' => ['mahasiswa.*', 'dosen.*', 'matakuliah.*'],
@@ -41,16 +39,22 @@ return [
             ],
         ],
     ],
+
+    // KRS dan Nilai
     [
         'label' => 'KRS & Nilai',
         'route' => 'krs.index',
         'active' => ['krs.*'],
     ],
+
+    // Statistik Mata Kuliah
     [
         'label' => 'Statistik MK',
         'route' => 'statistik.index',
         'active' => ['statistik.*'],
     ],
+
+    // Akademik Mahasiswa
     [
         'label' => 'Akademik Mhs',
         'active' => ['akademik.*'],
@@ -58,13 +62,14 @@ return [
             [
                 'label' => 'Profil Akademik',
                 'route' => 'akademik.profil',
-                'active' => ['akademik.profil', 'akademik.profil.*'],
+                'active' => ['akademik.profil', 'akademik.profil.show'],
             ],
             [
                 'label' => 'Transkrip',
                 'route' => 'akademik.transkrip',
-                'active' => ['akademik.transkrip', 'akademik.transkrip.*'],
+                'active' => ['akademik.transkrip', 'akademik.transkrip.show'],
             ],
         ],
     ],
+
 ];
