@@ -160,19 +160,25 @@
     {{-- Kartu ringkasan jumlah data --}}
     <div class="cards">
 
-        <div class="card">
-            <h3>Total Mahasiswa</h3>
-            <div class="number">{{ $jumlahMahasiswa }}</div>
+        <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
+            <h3 class="text-sm font-medium text-gray-500">Total Mahasiswa</h3>
+            <div class="mt-2 text-3xl font-bold text-gray-800">
+                {{ $jumlahMahasiswa }}
+            </div>
         </div>
 
-        <div class="card">
-            <h3>Total Dosen</h3>
-            <div class="number">{{ $jumlahDosen }}</div>
+        <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
+            <h3 class="text-sm font-medium text-gray-500">Total Dosen</h3>
+            <div class="mt-2 text-3xl font-bold text-gray-800">
+                {{ $jumlahDosen }}
+            </div>
         </div>
 
-        <div class="card">
-            <h3>Total Mata Kuliah</h3>
-            <div class="number">{{ $jumlahMatakuliah }}</div>
+        <div class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-gray-200">
+            <h3 class="text-sm font-medium text-gray-500">Total Mata Kuliah</h3>
+            <div class="mt-2 text-3xl font-bold text-gray-800">
+                {{ $jumlahMatakuliah }}
+            </div>
         </div>
 
     </div>
@@ -181,7 +187,7 @@
     <div class="section">
         <h2>Jumlah Mahasiswa per Program Studi</h2>
 
-        <div class="chart-container">
+        <div class="relative mx-auto h-80 max-w-3xl">
             <canvas id="mahasiswaChart"></canvas>
         </div>
     </div>
